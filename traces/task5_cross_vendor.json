@@ -1,0 +1,23 @@
+{
+  "execution_mode": "mocked_test",
+  "task": "task5_cross_vendor",
+  "event": "comparison_complete",
+  "prompt_count": 10,
+  "providers": [
+    {
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-20250514"
+    },
+    {
+      "provider": "openai",
+      "model": "gpt-4.1-mini"
+    }
+  ],
+  "table_columns": [
+    "prompt",
+    "claude_response",
+    "openai_response",
+    "word_count_difference"
+  ],
+  "secret_values_recorded": false
+}

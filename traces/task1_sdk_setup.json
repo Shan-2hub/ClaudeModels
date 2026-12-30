@@ -1,0 +1,11 @@
+{
+  "execution_mode": "mocked_test",
+  "task": "task1_sdk_setup",
+  "provider": "anthropic",
+  "model": "claude-sonnet-4-20250514",
+  "event": "response",
+  "stop_reason": "end_turn",
+  "system_parameter_location": "top_level",
+  "output_validation": "passed",
+  "secret_values_recorded": false
+}

@@ -1,0 +1,25 @@
+{
+  "execution_mode": "mocked_test",
+  "task": "task2_tool_use",
+  "provider": "anthropic",
+  "model": "claude-sonnet-4-20250514",
+  "events": [
+    {
+      "event": "response",
+      "stop_reason": "tool_use",
+      "tool_name": "word_count",
+      "tool_use_id": "tool-123"
+    },
+    {
+      "event": "tool_result",
+      "tool_use_id": "tool-123",
+      "result": "3"
+    },
+    {
+      "event": "response",
+      "stop_reason": "end_turn",
+      "output_validation": "passed"
+    }
+  ],
+  "secret_values_recorded": false
+}

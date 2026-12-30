@@ -1,0 +1,15 @@
+{
+  "execution_mode": "mocked_test",
+  "task": "task4_long_context",
+  "provider": "anthropic",
+  "model": "claude-sonnet-4-20250514",
+  "event": "response",
+  "document_tokens": 100,
+  "note": "Small token count is used only to exercise measurement logic offline; live default is 100000 tokens.",
+  "measured_usage": {
+    "input_tokens": 105,
+    "output_tokens": 20
+  },
+  "cost_calculation": "estimated from configured per-million-token rates",
+  "secret_values_recorded": false
+}
