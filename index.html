@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09111e">
+<title>Claude Models in Code | Topic 14</title>
+<style>
+:root{--bg:#09111e;--panel:#132238;--line:#2c435d;--ink:#edf4ff;--muted:#9dafc6;--mint:#77dfcb;--blue:#a9beff;--green:#9fe0b7;--amber:#efc880}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 83% 0%,#273d5d 0,transparent 34%),radial-gradient(ellipse at 0% 50%,#143d3a 0,transparent 28%),var(--bg);color:var(--ink);font:15px/1.65 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:var(--mint);text-decoration:none}a:hover{text-decoration:underline}.wrap{max-width:1100px;margin:auto;padding:0 25px}header{position:sticky;top:0;z-index:4;background:#09111eee;backdrop-filter:blur(14px);border-bottom:1px solid #ffffff18}
+nav{height:66px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:11px;font-size:12px;font-weight:850;letter-spacing:.14em}.logo{height:36px;width:36px;border-radius:11px;background:linear-gradient(135deg,var(--mint),var(--blue));color:#081522;display:grid;place-items:center;font-weight:900;font-size:16px}.links{display:flex;gap:19px;color:var(--muted);font-size:12px}.btn{display:inline-block;border:1px solid var(--line);border-radius:10px;padding:10px 15px;font-size:12px;font-weight:750}.primary{background:var(--mint);border-color:var(--mint);color:#071722}
+.hero{padding:76px 0 47px;display:grid;grid-template-columns:1.05fr .95fr;gap:45px;align-items:center}.eyebrow{color:var(--mint);font-size:11px;font-weight:850;letter-spacing:.2em;text-transform:uppercase}.hero h1{font-size:clamp(42px,6vw,65px);line-height:1.03;letter-spacing:-.055em;margin:16px 0}.hero p{max-width:630px;color:var(--muted);font-size:16px}.actions{display:flex;gap:11px;flex-wrap:wrap;margin:24px 0}.status{display:inline-flex;align-items:center;gap:8px;border:1px solid #9fe0b744;border-radius:99px;color:var(--green);padding:6px 10px;font-size:11px;font-weight:750}.dot{height:7px;width:7px;background:var(--green);border-radius:50%}
+.terminal{border:1px solid #304966;border-radius:16px;background:#050b14;overflow:hidden;box-shadow:0 24px 76px #0008}.bar{display:flex;gap:7px;padding:13px 15px;border-bottom:1px solid #ffffff17}.bar i{width:9px;height:9px;border-radius:50%;background:#566982}.bar span{margin-left:auto;color:#8ba1bb;font:11px ui-monospace,monospace}.term{padding:19px;color:#d5e2f3;font:12px/1.95 ui-monospace,monospace;white-space:pre-wrap}.mint{color:var(--mint)}.green{color:var(--green)}.dim{color:#8298b3}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:58px}.metric,.card,.panel{border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#17283e,#101b2b);padding:18px}.metric strong{display:block;font-size:27px;letter-spacing:-.04em}.metric span{font-size:11px;color:var(--muted)}
+section{padding:26px 0 60px}.head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:20px}.head h2{font-size:30px;letter-spacing:-.04em;margin:7px 0 0}.head p{max-width:490px;color:var(--muted);font-size:13px;margin:0}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.n{font:11px ui-monospace,monospace;color:var(--mint)}.card h3,.panel h3{font-size:18px;margin:7px 0}.card p,.panel p{font-size:13px;color:var(--muted);margin:0}.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}.tag{border:1px solid #38516d;background:#1a2d44;color:#cbdcf0;border-radius:99px;padding:4px 8px;font-size:10px}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}.step{min-height:108px;background:#111f31;border:1px solid var(--line);border-radius:12px;padding:14px}.step b{display:block;color:var(--mint);font-size:11px;margin-bottom:7px}.step span{font-size:12px;color:var(--muted)}.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}.code{white-space:pre-wrap;overflow:auto;background:#050b14;border:1px solid #30435e;border-radius:12px;padding:15px;color:#d4e2f3;font:12px/1.8 ui-monospace,monospace}.note{border-left:3px solid var(--amber);background:#efc8800b;color:#decca8;border-radius:0 9px 9px 0;padding:12px 15px;margin-top:14px;font-size:12px}
+footer{border-top:1px solid var(--line);padding:28px 0 42px;color:var(--muted);font-size:12px}
+@media(max-width:790px){.hero{grid-template-columns:1fr;padding:54px 0 38px}.links{display:none}.metrics{grid-template-columns:repeat(2,1fr)}.flow{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}}
+@media(max-width:520px){.wrap{padding:0 17px}.grid{grid-template-columns:1fr}.head{display:block}.head p{margin-top:10px}.hero h1{font-size:43px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav><div class="brand"><div class="logo">CM</div><span>CLAUDE MODELS / 14</span></div><div class="links"><a href="#tasks">Tasks</a><a href="#guardrails">Guardrails</a><a href="#run">Run locally</a></div><a class="btn" href="https://github.com/Shan-2hub/ClaudeModels">GitHub ↗</a></nav></div></header>
+<main class="wrap">
+<div class="hero"><div><div class="eyebrow">Topic 14 · Implement Claude Models in Code</div><h1>Claude tool use.<br>Production-minded flow.</h1><p>A practical Python implementation of the Anthropic Messages API, structured tool execution, explicit stop-reason handling, measured long-context requests, and cross-vendor comparison against OpenAI.</p><div class="actions"><a class="btn primary" href="#run">Run the assessment</a><a class="btn" href="https://github.com/Shan-2hub/ClaudeModels">Explore source ↗</a></div><span class="status"><span class="dot"></span>Python CLI · offline test suite included</span></div>
+<div class="terminal"><div class="bar"><i></i><i></i><i></i><span>README TEST EVIDENCE</span></div><div class="term"><span class="mint">PS&gt;</span> python -m pytest -q
+
+<span class="green">.........  [100%]</span>
+
+<span class="green">9 passed in 2.70s</span>
+
+<span class="dim"># SDK-shaped fakes; no network credentials</span>
+<span class="dim"># live tasks require provider API keys</span></div></div></div>
+<div class="metrics"><div class="metric"><strong>5</strong><span>Assessment tasks</span></div><div class="metric"><strong>100k</strong><span>Target document tokens</span></div><div class="metric"><strong>10</strong><span>Cross-vendor prompts</span></div><div class="metric"><strong>9</strong><span>Offline pytest cases documented</span></div></div>
+<section id="tasks"><div class="head"><div><div class="eyebrow">Core implementation</div><h2>Five tasks, one Claude workflow foundation</h2></div><p>The shared client keeps Claude-specific message structure visible while centralizing timeouts, retries, token budgets, output validation and traces.</p></div>
+<div class="grid">
+<article class="card"><div class="n">01 / SDK SETUP</div><h3>Anthropic Messages API</h3><p>Initializes the Anthropic client from environment configuration and sends the system prompt through the top-level <code>system</code> parameter rather than a system-role message.</p><div class="tags"><span class="tag">messages.create</span><span class="tag">top-level system</span><span class="tag">secret hygiene</span></div></article>
+<article class="card"><div class="n">02 / TOOL USE</div><h3>Tool-use and tool-result turns</h3><p>Handles structured <code>tool_use</code> blocks, validates tool names and inputs against a local allowlist, executes the word-count function, and returns matching <code>tool_result</code> blocks.</p><div class="tags"><span class="tag">word_count tool</span><span class="tag">tool_use_id</span><span class="tag">5-hop maximum</span></div></article>
+<article class="card"><div class="n">03 / STOP REASONS</div><h3>Explicit completion states</h3><p>Branches on <code>end_turn</code>, <code>max_tokens</code> and <code>tool_use</code>. Incomplete, unexpected or invalid output is rejected rather than returned as a completed answer.</p><div class="tags"><span class="tag">end_turn</span><span class="tag">max_tokens</span><span class="tag">tool_use</span></div></article>
+<article class="card"><div class="n">04 / LONG CONTEXT</div><h3>100,000-token document task</h3><p>Builds a synthetic document, uses Anthropic's token-count endpoint to measure the input, then reports token usage, inference and total latency, and estimated cost.</p><div class="tags"><span class="tag">token counting</span><span class="tag">100k target</span><span class="tag">latency and cost</span></div></article>
+<article class="card"><div class="n">05 / CROSS-VENDOR DIFF</div><h3>Compare Claude and OpenAI</h3><p>Sends the same ten prompts to Claude Sonnet 4 and OpenAI GPT-4.1 mini, then creates JSON and Markdown comparison artefacts with answers, token counts, latency and word-count differences.</p><div class="tags"><span class="tag">10 prompts</span><span class="tag">2 providers</span><span class="tag">20 model calls</span></div></article>
+<article class="card"><div class="n">OBSERVABILITY</div><h3>Traces and safeguards</h3><p>Shared client applies 30-second timeouts, bounded exponential retries, input-token budget checks, response validation, explicit stop-reason handling and structured JSONL traces.</p><div class="tags"><span class="tag">2 retries</span><span class="tag">token budget</span><span class="tag">quarantine events</span></div></article>
+</div></section>
+<section id="guardrails"><div class="head"><div><div class="eyebrow">Reliability and evidence</div><h2>Keep model execution inspectable</h2></div><p>Provider calls and the tool loop are bounded and validated. The example traces included in the repository are explicitly marked as mocked tests.</p></div>
+<div class="flow"><div class="step"><b>01 · CONFIGURE</b><span>Read Anthropic and optional OpenAI keys from local environment variables.</span></div><div class="step"><b>02 · BUDGET</b><span>Estimate normal inputs or measure the long document with the provider token-count API.</span></div><div class="step"><b>03 · EXECUTE</b><span>Apply timeout, at most two retries and explicit tool-loop hop limits.</span></div><div class="step"><b>04 · VALIDATE</b><span>Check stop reason, text output, tool allowlist and usage metadata.</span></div><div class="step"><b>05 · TRACE</b><span>Record timestamps, usage, latency, retries and results without credentials.</span></div></div>
+<div class="note">Evidence note: README records 9 passing offline tests. Committed trace JSON files are marked <code>mocked_test</code>; they demonstrate expected event structure and are not live provider results. A live 100k-token run and the ten-prompt vendor comparison require valid Anthropic and OpenAI keys and may incur API charges. The configured Claude cost rate is an estimate and should be checked against current provider pricing.</div>
+</section>
+<section id="run"><div class="head"><div><div class="eyebrow">Developer setup</div><h2>Run the assessment locally</h2></div><p>This Vercel deployment is a static project overview. The actual Python/LLM tasks execute through the command line with provider API credentials.</p></div>
+<div class="cols"><div class="panel"><h3>Install and configure</h3><div class="code">git clone https://github.com/Shan-2hub/ClaudeModels.git
+cd ClaudeModels
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+Copy-Item .env.example .env
+notepad .env</div><p style="margin-top:11px">Set ANTHROPIC_API_KEY. Set OPENAI_API_KEY as well for the cross-vendor task. Keep real keys out of Git and recordings.</p></div><div class="panel"><h3>Run the five tasks</h3><div class="code">python -m pytest -q
+python task1_sdk_setup.py
+python task2_tool_use.py
+python task3_stop_reasons.py
+python task4_long_context.py
+python task5_cross_vendor.py</div><p style="margin-top:11px">Tasks 4 and 5 can make many calls or use a large context window; check expected API usage and cost before running.</p></div></div></section>
+<section><div class="head"><div><div class="eyebrow">Repository contents</div><h2>Implementation and evidence files</h2></div></div><div class="cols"><div class="panel"><h3>Source</h3><p>claude_common.py · task1_sdk_setup.py · task2_tool_use.py · task3_stop_reasons.py · task4_long_context.py · task5_cross_vendor.py · requirements.txt</p></div><div class="panel"><h3>Validation</h3><p>tests/test_assessment.py · traces/ · .env.example · .gitignore · README.md</p></div></div></section>
+</main>
+<footer><div class="wrap">Topic 14 - Implement Claude Models in Code · Static Vercel showcase; actual Python model integration runs locally.<br><a href="https://github.com/Shan-2hub/ClaudeModels">GitHub repository ↗</a></div></footer>
+</body></html>
