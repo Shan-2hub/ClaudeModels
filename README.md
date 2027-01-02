@@ -52,8 +52,8 @@ task4_long_context.py    Task 4
 task5_cross_vendor.py    Task 5
 ```
 
-`index.html` was not present during the audit and was not needed by these
-Python assessment tasks.
+The pre-upgrade audit records that `index.html` was not present at that time.
+A static project overview was added to the repository afterward.
 
 ## Setup and secrets
 
