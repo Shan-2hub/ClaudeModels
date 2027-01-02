@@ -1,0 +1,8 @@
+{
+  "container_uid": "10001",
+  "execution_mode": "manual_verification",
+  "health_http_status": 200,
+  "readiness_http_status": 503,
+  "provider_credentials_supplied": false,
+  "provider_api_calls_made": false
+}

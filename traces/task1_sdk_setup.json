@@ -2,7 +2,7 @@
   "execution_mode": "mocked_test",
   "task": "task1_sdk_setup",
   "provider": "anthropic",
-  "model": "claude-sonnet-4-20250514",
+  "model": "claude-sonnet-5-6",
   "event": "response",
   "stop_reason": "end_turn",
   "system_parameter_location": "top_level",

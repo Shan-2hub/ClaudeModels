@@ -2,15 +2,33 @@
 
 from __future__ import annotations
 
-from claude_common import ClaudeClient, response_for_stop_reason
+from claude_common import ClaudeClient
 
 
-def run(prompt: str, client: ClaudeClient | None = None) -> str:
-    if not prompt.strip():
-        raise ValueError("Prompt must not be empty.")
+def run(
+    prompt: str,
+    client: ClaudeClient | None = None,
+    *,
+    timeout: float | None = None,
+    correlation_id: str | None = None,
+) -> str:
+    if not isinstance(prompt, str) or not prompt.strip():
+        raise ValueError("Prompt must be a non-empty string.")
     agent = client or ClaudeClient()
-    response = agent.create("task3_stop_reasons", [{"role": "user", "content": prompt}])
-    return response_for_stop_reason(response)
+    telemetry = {}
+    response = agent.create(
+        "task3_stop_reasons",
+        [{"role": "user", "content": prompt}],
+        timeout=timeout,
+        correlation_id=correlation_id,
+        telemetry=telemetry,
+    )
+    return agent.text_response(
+        "task3_stop_reasons",
+        response,
+        correlation_id=correlation_id,
+        request_id=telemetry.get("request_id"),
+    )
 
 
 if __name__ == "__main__":

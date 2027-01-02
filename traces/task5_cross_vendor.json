@@ -6,7 +6,7 @@
   "providers": [
     {
       "provider": "anthropic",
-      "model": "claude-sonnet-4-20250514"
+      "model": "claude-sonnet-5-6"
     },
     {
       "provider": "openai",
@@ -15,9 +15,14 @@
   ],
   "table_columns": [
     "prompt",
-    "claude_response",
-    "openai_response",
-    "word_count_difference"
+    "api_status",
+    "input_tokens",
+    "output_tokens",
+    "latency_ms",
+    "estimated_cost_usd",
+    "heuristic_instruction_following",
+    "structured_output_valid",
+    "response_complete"
   ],
   "secret_values_recorded": false
 }

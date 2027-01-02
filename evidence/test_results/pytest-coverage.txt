@@ -1,0 +1,36 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.6, pytest-8.4.2, pluggy-1.5.0
+rootdir: C:\Topic14_ClaudeModels
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.13.0, langsmith-0.18.4, cov-6.2.1, typeguard-4.5.2
+collected 49 items
+
+tests\test_api.py .......                                                [ 14%]
+tests\test_clients.py ..............                                     [ 42%]
+tests\test_cross_vendor.py ......                                        [ 55%]
+tests\test_deployment.py ...                                             [ 61%]
+tests\test_long_context.py .......                                       [ 75%]
+tests\test_sdk_transport.py ..                                           [ 79%]
+tests\test_tool_use.py ..........                                        [100%]
+
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.11.6-final-0 _______________
+
+Name                                 Stmts   Miss Branch BrPart  Cover   Missing
+--------------------------------------------------------------------------------
+app\main.py                            110     11     16      3    89%   53-54, 60, 91, 163, 171, 178, 196, 219, 227, 235
+app\schemas.py                          44      1      2      1    96%   27
+app\services\claude_service.py          18      4      0      0    78%   28, 37, 51-52
+app\services\comparison_service.py      14      8      0      0    43%   12-39, 43-44
+claude_common.py                       183      8     60     12    92%   77->76, 80, 84, 89, 99->101, 102->104, 105->107, 140, 185, 229, 256->259, 340, 391
+task2_tool_use.py                       83      9     30      5    88%   42, 78-86, 98-106, 159-167, 212-219
+task4_long_context.py                  124     22     38     12    77%   41, 73, 103-108, 119, 123, 125, 168, 170, 229, 245, 286->288, 292-308
+task5_cross_vendor.py                  228     17     56     11    90%   76, 78, 80, 88, 147, 166, 292-309, 338, 408, 417, 590, 658-660
+--------------------------------------------------------------------------------
+TOTAL                                  867     80    208     44    88%
+
+4 files skipped due to complete coverage.
+Coverage XML written to file coverage.xml
+Required test coverage of 65.0% reached. Total coverage: 88.09%
+============================= 49 passed in 10.80s =============================
